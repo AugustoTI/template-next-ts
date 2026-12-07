@@ -1,4 +1,4 @@
-import { cn } from '~/shared/lib/cn'
+import { cn } from 'tailwind-variants'
 
 function PlaceholderContainer({ className, ...props }: React.ComponentProps<'div'>) {
   return (
