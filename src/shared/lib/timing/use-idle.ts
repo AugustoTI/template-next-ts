@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { throttle } from '~/shared/lib/throttle'
+import { throttle } from './throttle'
 
 export function useIdle(ms = 1000 * 60) {
   const [idle, setIdle] = React.useState(false)

@@ -1,4 +1,4 @@
-import { errorHandler, errorHandlerAsync } from '~/shared/lib/error-handler'
+import { errorHandler, errorHandlerAsync } from '~/shared/lib/errors/error-handler'
 
 describe('errorHandler', () => {
   it('returns the result and a null error when the function succeeds', () => {

@@ -1,4 +1,4 @@
-import { wait } from '~/shared/lib/wait'
+import { wait } from '../wait'
 
 describe('wait', () => {
   beforeEach(() => {

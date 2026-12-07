@@ -1,10 +1,10 @@
 import '~/_app/styles/global.css'
 
+import { cn } from 'tailwind-variants'
 import { type Metadata } from 'next'
 
 import { Providers } from '~/_app/providers'
 import { fontHeading, fontSans } from '~/_app/styles/fonts'
-import { cn } from '~/shared/lib/cn'
 
 export const metadata: Metadata = {
   title: 'Create Next App',

@@ -1,4 +1,4 @@
-import { devError, devLog, devWarn } from '~/shared/lib/log'
+import { devError, devLog, devWarn } from '../log'
 
 const { mockedEnv } = vi.hoisted(() => ({
   mockedEnv: { NODE_ENV: 'test' as 'development' | 'test' | 'production' },

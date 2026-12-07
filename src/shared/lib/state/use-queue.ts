@@ -12,25 +12,31 @@ export interface CustomQueue<T> {
 
 export function useQueue<T>(initialValue: T[] = []): CustomQueue<T> {
   const [queue, setQueue] = React.useState<T[]>(initialValue)
+  const queueRef = React.useRef<T[]>(initialValue)
 
-  const add = React.useCallback((element: T) => {
-    setQueue(q => [...q, element])
+  const updateQueue = React.useCallback((nextQueue: T[]) => {
+    queueRef.current = nextQueue
+    setQueue(nextQueue)
   }, [])
+
+  const add = React.useCallback(
+    (element: T) => {
+      updateQueue([...queueRef.current, element])
+    },
+    [updateQueue],
+  )
 
   const remove = React.useCallback(() => {
-    let removedElement: T | undefined
+    const [removedElement, ...rest] = queueRef.current
 
-    setQueue(([first, ...q]) => {
-      removedElement = first
-      return q
-    })
+    updateQueue(rest)
 
     return removedElement
-  }, [])
+  }, [updateQueue])
 
   const clear = React.useCallback(() => {
-    setQueue([])
-  }, [])
+    updateQueue([])
+  }, [updateQueue])
 
   return {
     add,

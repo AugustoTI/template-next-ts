@@ -1,4 +1,4 @@
-import { throttle } from '~/shared/lib/throttle'
+import { throttle } from '../throttle'
 
 describe('throttle', () => {
   beforeEach(() => {

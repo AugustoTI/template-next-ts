@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { errorHandlerAsync } from '~/shared/lib/error-handler'
+import { errorHandlerAsync } from '../errors'
 
 type CopiedValue = string | null
 type CopyFn = (text: string) => Promise<boolean>
