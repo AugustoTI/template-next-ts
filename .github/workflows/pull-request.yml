@@ -3,9 +3,7 @@ name: Pull Request Workflow
 on: pull_request
 
 permissions:
-  id-token: write
-  contents: write
-  issues: write
+  contents: read
   pull-requests: write
 
 jobs:
@@ -14,14 +12,79 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: pnpm/setup@v2
+      - uses: actions/setup-node@v7
         with:
-          version: 11
-          runtime: node@24.20.0
-          cache: true
+          node-version: 24.20.0
+
+      - name: Install pnpm
+        run: npm install --global pnpm@12.11.2
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Run tests
         run: pnpm test --coverage
 
       - name: Report Coverage
         uses: davelosert/vitest-coverage-report-action@v2
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.20.0
+
+      - name: Install pnpm
+        run: npm install --global pnpm@12.11.2
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run lint
+        run: pnpm lint src app
+
+  type-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.20.0
+
+      - name: Install pnpm
+        run: npm install --global pnpm@12.11.2
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Generate Next types
+        run: pnpm next typegen
+        env:
+          API_URL: http://localhost:3000
+          ACCESS_TOKEN_COOKIE_NAME: token-access
+          PLATFORM_ACCESS_TOKEN_COOKIE_NAME: token-platform-access
+
+      - name: Run type check
+        run: pnpm tsc
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.20.0
+
+      - name: Install pnpm
+        run: npm install --global pnpm@12.11.2
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Audit dependencies
+        run: pnpm audit --audit-level high

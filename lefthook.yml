@@ -7,7 +7,7 @@ pre-commit:
       stage_fixed: true
 
     - name: running-prettier
-      glob: '*.{css,json,md,mdx}'
+      glob: '*.{css,json,md,mdx,ts,tsx}'
       run: pnpm format:base {staged_files}
       stage_fixed: true
 

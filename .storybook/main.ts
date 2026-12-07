@@ -9,7 +9,7 @@ const config: StorybookConfig = {
     'msw-storybook-addon',
   ],
   framework: '@storybook/nextjs-vite',
-  staticDirs: ['../public'],
+  staticDirs: ['./public'],
 }
 
 export default config

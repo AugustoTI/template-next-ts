@@ -1,34 +1,50 @@
 allowBuilds:
   esbuild: true
   lefthook: true
-  msw: true
 
 minimumReleaseAge: 1440 # 1 Day
 
 minimumReleaseAgeExclude:
-  - '@base-ui/react@1.8.0'
-  - '@base-ui/utils@0.4.0'
-  - eslint@10.10.0
-  - playwright-core@1.63.0
-  - playwright@1.63.0
-  - shadcn@4.21.0 || 4.21.1
-  - '@types/node@22.20.2'
-  - '@types/react-dom@19.3.0'
-  - '@types/react@19.3.0'
-  - react-dom@19.3.0
-  - react@19.3.0
-  - scheduler@0.28.0
-  - '@shadcn/registry@0.1.0'
-  - globals@17.13.0
-  - lefthook-darwin-arm64@2.1.16 || 2.2.1
-  - lefthook-darwin-x64@2.1.16 || 2.2.1
-  - lefthook-freebsd-arm64@2.1.16 || 2.2.1
-  - lefthook-freebsd-x64@2.1.16 || 2.2.1
-  - lefthook-linux-arm64@2.1.16 || 2.2.1
-  - lefthook-linux-x64@2.1.16 || 2.2.1
-  - lefthook-openbsd-arm64@2.1.16 || 2.2.1
-  - lefthook-openbsd-x64@2.1.16 || 2.2.1
-  - lefthook-windows-arm64@2.1.16 || 2.2.1
-  - lefthook-windows-x64@2.1.16 || 2.2.1
-  - lefthook@2.1.16 || 2.2.1
-  - vite@8.3.2 || 8.3.4
+  - '@next/env@16.5.1'
+  - '@next/eslint-plugin-next@16.5.1'
+  - '@next/swc-darwin-arm64@16.5.1'
+  - '@next/swc-darwin-x64@16.5.1'
+  - '@next/swc-linux-arm64-gnu@16.5.1'
+  - '@next/swc-linux-arm64-musl@16.5.1'
+  - '@next/swc-linux-x64-gnu@16.5.1'
+  - '@next/swc-linux-x64-musl@16.5.1'
+  - '@next/swc-win32-arm64-msvc@16.5.1'
+  - '@next/swc-win32-x64-msvc@16.5.1'
+  - '@storybook/addon-a11y@11.0.3'
+  - '@storybook/addon-docs@11.0.3'
+  - '@storybook/addon-themes@11.0.3'
+  - '@storybook/builder-vite@11.0.3'
+  - '@storybook/nextjs-vite@11.0.3'
+  - '@storybook/react-vite@11.0.3'
+  - '@storybook/react@11.0.3'
+  - '@typescript-eslint/eslint-plugin@8.75.0'
+  - '@typescript-eslint/parser@8.75.0'
+  - '@typescript-eslint/project-service@8.75.0'
+  - '@typescript-eslint/scope-manager@8.75.0'
+  - '@typescript-eslint/tsconfig-utils@8.75.0'
+  - '@typescript-eslint/type-utils@8.75.0'
+  - '@typescript-eslint/types@8.75.0'
+  - '@typescript-eslint/typescript-estree@8.75.0'
+  - '@typescript-eslint/utils@8.75.0'
+  - '@typescript-eslint/visitor-keys@8.75.0'
+  - lefthook-android-arm64@2.3.2
+  - lefthook-darwin-arm64@2.3.2
+  - lefthook-darwin-x64@2.3.2
+  - lefthook-freebsd-arm64@2.3.2
+  - lefthook-freebsd-x64@2.3.2
+  - lefthook-linux-arm64@2.3.2
+  - lefthook-linux-x64@2.3.2
+  - lefthook-openbsd-arm64@2.3.2
+  - lefthook-openbsd-x64@2.3.2
+  - lefthook-windows-arm64@2.3.2
+  - lefthook-windows-x64@2.3.2
+  - lefthook@2.3.2
+  - next@16.5.1
+  - storybook@11.0.3
+  - typescript-eslint@8.75.0
+  - vite-plugin-storybook-nextjs@11.0.3

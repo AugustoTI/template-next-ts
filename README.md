@@ -17,8 +17,8 @@ format, testes, commits e hooks de git).
 | Validação/Env   | [Zod](https://zod.dev) + [`@t3-oss/env-nextjs`](https://env.t3.gg)                                                |
 | Datas           | [`dayjs`](https://day.js.org)                                                                                     |
 | Testes          | [Vitest](https://vitest.dev) + [Testing Library](https://testing-library.com) + `jsdom` + [MSW](https://mswjs.io) |
-| Documentação UI | [Storybook 10](https://storybook.js.org) (framework `@storybook/nextjs-vite`)                                     |
-| Lint            | ESLint 9 (flat config) + `typescript-eslint`                                                                      |
+| Documentação UI | [Storybook 11](https://storybook.js.org) (framework `@storybook/nextjs-vite`)                                     |
+| Lint            | ESLint 10 (flat config) + `typescript-eslint`                                                                     |
 | Format          | Prettier (sort-imports + tailwind plugins)                                                                        |
 | Git hooks       | [Lefthook](https://github.com/evilmartians/lefthook)                                                              |
 | Commits         | [Commitlint](https://commitlint.js.org) (Conventional Commits)                                                    |
@@ -46,6 +46,7 @@ pnpm lint                 # ESLint (--fix, --max-warnings=0)
 pnpm format               # Prettier (write + check)
 pnpm test                 # roda os testes com Vitest
 pnpm test:watch           # Vitest em modo watch
+pnpm test:coverage        # testes com relatório de cobertura
 pnpm clean                # remove .next e coverage
 pnpm storybook            # Storybook em modo dev (porta 6006)
 pnpm storybook:build      # build estático do Storybook
@@ -146,12 +147,13 @@ Principais pontos de extensão:
 Este projeto usa [Lefthook](https://github.com/evilmartians/lefthook) para automatizar
 checagens via hooks de git:
 
-- **pre-commit**: ESLint (`--fix`), Prettier (em `*.{css,json,md,mdx,mjs}`), checagem de
-  tipos (`tsc`) e Vitest (`related` nos arquivos `*.{ts,tsx}` staged).
+- **pre-commit**: ESLint (`--fix` em `src` e `app`), Prettier (em
+  `*.{css,json,md,mdx,ts,tsx}` staged), checagem de tipos (`tsc`) e Vitest (`related` nos
+  arquivos `*.{ts,tsx}` staged).
 - **commit-msg**: valida a mensagem de commit com Commitlint seguindo
   [Conventional Commits](https://www.conventionalcommits.org/) (ex.: `feat:`, `fix:`,
   `chore:`).
-- **pre-push**: roda `pnpm build` e `pnpm lint` completos.
+- **pre-push**: roda `pnpm build` completo.
 
 Ou seja, o commit/push será bloqueado se lint, tipos, testes relacionados ou build
 falharem — mantenha essas checagens passando localmente em vez de usar `--no-verify`.
@@ -184,8 +186,18 @@ a11y, docs, themes e `msw-storybook-addon`.
 - Conteúdo/copy da aplicação está em **pt-BR** — mantenha esse padrão ao adicionar novas
   páginas/textos.
 
-## Assistência com IA (Claude Code)
+## CI e dependências
 
-Este repositório inclui um [`CLAUDE.md`](./CLAUDE.md) com instruções de arquitetura e
-comandos voltadas para o [Claude Code](https://claude.com/claude-code). Consulte-o para
-mais contexto ao usar ferramentas de IA neste projeto.
+- **Pull requests** (`.github/workflows/pull-request.yml`): roda em paralelo os jobs de
+  testes com cobertura (com relatório no PR via `vitest-coverage-report-action`), lint
+  (`pnpm lint src app`), checagem de tipos (`next typegen` + `tsc`) e auditoria de
+  dependências (`pnpm audit --audit-level high`). Usa Node `24.20.0` e pnpm `12.11.2`.
+- **Dependabot** (`.github/dependabot.yml`): abre PRs semanais de atualização para pacotes
+  npm e GitHub Actions.
+- **`minimumReleaseAge`** (`pnpm-workspace.yaml`): o pnpm só instala versões publicadas há
+  pelo menos 1 dia; exceções pontuais ficam em `minimumReleaseAgeExclude`.
+
+## Assistência com IA
+
+O arquivo [`llms.txt`](./llms.txt) contém o índice da documentação do `@base-ui/react`
+para ser consumido por ferramentas de IA ao gerar ou alterar componentes de UI.
