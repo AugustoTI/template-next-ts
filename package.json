@@ -60,7 +60,7 @@
     "jiti": "^2.7.0",
     "jsdom": "^31.0.1",
     "lefthook": "^2.3.2",
-    "msw": "^3.0.9",
+    "msw": "^3.0.10",
     "msw-storybook-addon": "^3.0.3",
     "playwright": "^1.65.2",
     "postcss": "^8.5.34",
