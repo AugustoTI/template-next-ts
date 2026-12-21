@@ -59,7 +59,7 @@
     "globals": "^17.15.0",
     "jiti": "^2.7.0",
     "jsdom": "^31.3.0",
-    "lefthook": "^2.3.2",
+    "lefthook": "^2.3.3",
     "msw": "^3.0.10",
     "msw-storybook-addon": "^3.0.3",
     "playwright": "^1.66.0",
