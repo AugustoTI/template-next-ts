@@ -41,7 +41,7 @@
     "@next/eslint-plugin-next": "^16.5.1",
     "@storybook/addon-a11y": "11.0.3",
     "@storybook/addon-docs": "11.0.3",
-    "@storybook/addon-themes": "^11.0.5",
+    "@storybook/addon-themes": "^11.0.7",
     "@storybook/nextjs-vite": "11.0.3",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",

@@ -234,8 +234,8 @@ importers:
         specifier: 11.0.3
         version: 11.0.3(@types/react@19.3.3)(storybook@11.0.3(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
       '@storybook/addon-themes':
-        specifier: ^11.0.5
-        version: 11.0.5(storybook@11.0.3(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
+        specifier: ^11.0.7
+        version: 11.0.7(storybook@11.0.3(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
       '@storybook/nextjs-vite':
         specifier: 11.0.3
         version: 11.0.3(@babel/core@7.29.19)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(next@16.5.1(@babel/core@7.29.19)(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.3(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0))
@@ -1733,10 +1733,10 @@ packages:
       '@types/react':
         optional: true
 
-  '@storybook/addon-themes@11.0.5':
-    resolution: {integrity: sha512-cqoPhmafTrTFcpyOjslzfVkS419w6GB+Kov/bsyvxojl8vE4L8Zv1JdZnEGFK+GxU9OAUW5K+YcmEdUCgcHm4A==}
+  '@storybook/addon-themes@11.0.7':
+    resolution: {integrity: sha512-NG+Q4XwuG2i0jyrt0DzI7qbVIQ1QZ1E4WcJt7MGEvIzV/j2QymPdjoG0kpta7DPBFdGT8D+2M/ruaI95v9Hsaw==}
     peerDependencies:
-      storybook: ^11.0.5
+      storybook: ^11.0.7
 
   '@storybook/builder-vite@11.0.3':
     resolution: {integrity: sha512-tEN341X+iQQ3Jo5EDQK/wlSoH656/aMEHzAGmg31U6Epq8h3S8M6DgeYMAJw8Fi3ed5fLQjt1KZ3oB7rIeWpfg==}
@@ -5327,7 +5327,7 @@ snapshots:
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@storybook/addon-themes@11.0.5(storybook@11.0.3(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
+  '@storybook/addon-themes@11.0.7(storybook@11.0.3(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
     dependencies:
       storybook: 11.0.3(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
       ts-dedent: 2.3.0
